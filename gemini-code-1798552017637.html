@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRISIX</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0b141a">
+  <style>
+    :root {
+      --bg: #0b141a;
+      --panel: #111b21;
+      --header: #202c33;
+      --accent: #00a884;
+      --outgoing: #005c4b;
+      --incoming: #202c33;
+      --text: #e9edef;
+      --muted: #8696a0;
+      --border: #222e35;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: #0b141a;
+      background-color: var(--bg);
+      color: #e9edef;
+      color: var(--text);
+    }
+
+    .shell {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      background-color: #202c33;
+      background-color: var(--header);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #222e35;
+      border-bottom-color: var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #00a884;
+      background-color: var(--accent);
+      color: #062019;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .title-wrap {
+      min-width: 0;
+    }
+
+    .title {
+      font-weight: 700;
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: #8696a0;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-install {
+      background-color: transparent;
+      color: #00a884;
+      color: var(--accent);
+      border: 1px solid #00a884;
+      border-color: var(--accent);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .compat-banner {
+      background-color: #182229;
+      color: #d1d7db;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-bottom: 1px solid #222e35;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .tabs {
+      display: flex;
+      background-color: #111b21;
+      background-color: var(--panel);
+      border-bottom: 1px solid #222e35;
+      border-bottom-color: var(--border);
+      flex-shrink: 0;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #8696a0;
+      color: var(--muted);
+      border: none;
+      background: transparent;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      color: #00a884;
+      color: var(--accent);
+      border-bottom-color: #00a884;
+      border-bottom-color: var(--accent);
+    }
+
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    .chat-list {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-bottom: 1px solid #222e35;
+      border-bottom-color: var(--border);
+      cursor: pointer;
+    }
+
+    .chat-item:hover,
+    .chat-item:active {
+      background-color: #111b21;
+      background-color: var(--panel);
+    }
+
+    .chat-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .chat-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .chat-time {
+      font-size: 11px;
+      color: #8696a0;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .chat-last {
+      font-size: 13px;
+      color: #8696a0;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-color: #0b141a;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.35;
+      word-wrap: break-word;
+    }
+
+    .msg.in {
+      align-self: flex-start;
+      background-color: #202c33;
+      background-color: var(--incoming);
+      border-top-left-radius: 2px;
+    }
+
+    .msg.out {
+      align-self: flex-end;
+      background-color: #005c4b;
+      background-color: var(--outgoing);
+      border-top-right-radius: 2px;
+    }
+
+    .meta {
+      font-size: 10px;
+      color: #b7c4cc;
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+      padding: 9px 10px;
+      background-color: #202c33;
+      background-color: var(--header);
+      border-top: 1px solid #222e35;
+      border-top-color: var(--border);
+      flex-shrink: 0;
+    }
+
+    .composer input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 13px;
+      border-radius: 20px;
+      border: 1px solid #2a3942;
+      background-color: #111b21;
+      background-color: var(--panel);
+      color: #e9edef;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .composer button {
+      min-width: 68px;
+      padding: 0 12px;
+      height: 40px;
+      border-radius: 20px;
+      border: none;
+      background-color: #00a884;
+      background-color: var(--accent);
+      color: #062019;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 560px) {
+      header { padding: 9px 12px; }
+      .avatar { width: 34px; height: 34px; font-size: 13px; }
+      .msg { max-width: 88%; font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="avatar" id="headerAvatar">TX</div>
+        <div class="title-wrap">
+          <div class="title" id="headerTitle">TRISIX</div>
+          <div class="sub" id="headerSub">Messagerie privée</div>
+        </div>
+      </div>
+      <button type="button" class="btn-install" id="installBtn">Installer</button>
+    </header>
+
+    <div class="compat-banner" id="compatBanner">
+      Mode web léger actif : l'installation PWA n'est pas prise en charge sur cet appareil, mais le chat reste accessible.
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabChats" data-view="chatsView">Discussions</button>
+      <button type="button" class="tab" id="tabRoom" data-view="roomView">Salon</button>
+    </div>
+
+    <section id="chatsView" class="view active">
+      <div class="chat-list" id="chatList">
+        <div class="chat-item" data-room="Studio TRISIX" data-code="ST">
+          <div class="avatar">ST</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Studio TRISIX</span>
+              <span class="chat-time" id="time-Studio TRISIX">Actif</span>
+            </div>
+            <div class="chat-last" id="last-Studio TRISIX">Ouvrir la discussion</div>
+          </div>
+        </div>
+        <div class="chat-item" data-room="Équipe & Créas" data-code="EC">
+          <div class="avatar">EC</div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">Équipe &amp; Créas</span>
+              <span class="chat-time" id="time-Équipe & Créas">Actif</span>
+            </div>
+            <div class="chat-last" id="last-Équipe & Créas">Maquettes, visuels et retours</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roomView" class="view">
+      <div class="messages" id="messages"></div>
+      <form class="composer" id="composer" action="#" method="post">
+        <input id="msgInput" type="text" placeholder="Écrire un message..." autocomplete="off">
+        <button type="submit">Envoyer</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "trisix_chat_v1";
+      var currentRoom = "Studio TRISIX";
+      var currentCode = "ST";
+      var deferredPrompt = null;
+
+      var tabChats = document.getElementById("tabChats");
+      var tabRoom = document.getElementById("tabRoom");
+      var chatsView = document.getElementById("chatsView");
+      var roomView = document.getElementById("roomView");
+      var messagesEl = document.getElementById("messages");
+      var composer = document.getElementById("composer");
+      var msgInput = document.getElementById("msgInput");
+      var headerTitle = document.getElementById("headerTitle");
+      var headerSub = document.getElementById("headerSub");
+      var headerAvatar = document.getElementById("headerAvatar");
+      var installBtn = document.getElementById("installBtn");
+      var compatBanner = document.getElementById("compatBanner");
+
+      var memoryStore = {};
+
+      function nowTime() {
+        var d = new Date();
+        var h = d.getHours();
+        var m = d.getMinutes();
+        return (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function loadStore() {
+        try {
+          if (window.localStorage) {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              return JSON.parse(raw);
+            }
+          }
+        } catch (e) {
+          // Repli mémoire si localStorage bloqué
+        }
+        return memoryStore;
+      }
+
+      function saveStore(data) {
+        memoryStore = data;
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          }
+        } catch (e) {
+          // Ignorer si quota ou accès refusé
+        }
+      }
+
+      var store = loadStore();
+
+      function ensureRoom(room) {
+        if (!store[room] || !store[room].length) {
+          store[room] = [
+            { dir: "in", text: "Bienvenue dans " + room + " sur TRISIX.", time: nowTime() }
+          ];
+        }
+      }
+
+      function updatePreviews() {
+        var rooms = ["Studio TRISIX", "Équipe & Créas"];
+        var i, r, lastMsg, lastEl, timeEl;
+        for (i = 0; i < rooms.length; i++) {
+          r = rooms[i];
+          ensureRoom(r);
+          lastMsg = store[r][store[r].length - 1];
+          lastEl = document.getElementById("last-" + r);
+          timeEl = document.getElementById("time-" + r);
+          if (lastEl && lastMsg) {
+            lastEl.textContent = lastMsg.text;
+          }
+          if (timeEl && lastMsg) {
+            timeEl.textContent = lastMsg.time;
+          }
+        }
+      }
+
+      function setView(viewName) {
+        var isChats = viewName === "chatsView";
+        chatsView.className = isChats ? "view active" : "view";
+        roomView.className = !isChats ? "view active" : "view";
+        tabChats.className = isChats ? "tab active" : "tab";
+        tabRoom.className = !isChats ? "tab active" : "tab";
+      }
+
+      function renderMessages() {
+        var i, m, div, checks;
+        ensureRoom(currentRoom);
+        headerTitle.textContent = currentRoom;
+        headerAvatar.textContent = currentCode;
+        headerSub.textContent = "TRISIX • Local V1";
+        messagesEl.innerHTML = "";
+
+        for (i = 0; i < store[currentRoom].length; i++) {
+          m = store[currentRoom][i];
+          div = document.createElement("div");
+          div.className = "msg " + (m.dir === "out" ? "out" : "in");
+          checks = m.dir === "out" ? " ✓✓" : "";
+          div.innerHTML = "<div>" + escapeHtml(m.text) + "</div><div class=\"meta\">" + escapeHtml(m.time) + checks + "</div>";
+          messagesEl.appendChild(div);
+        }
+
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        updatePreviews();
+      }
+
+      tabChats.onclick = function () {
+        setView("chatsView");
+        updatePreviews();
+      };
+
+      tabRoom.onclick = function () {
+        setView("roomView");
+        renderMessages();
+      };
+
+      var items = document.querySelectorAll ? document.querySelectorAll(".chat-item") : [];
+      var j;
+      for (j = 0; j < items.length; j++) {
+        (function (item) {
+          item.onclick = function () {
+            currentRoom = item.getAttribute("data-room") || "Studio TRISIX";
+            currentCode = item.getAttribute("data-code") || "TX";
+            setView("roomView");
+            renderMessages();
+          };
+        })(items[j]);
+      }
+
+      composer.onsubmit = function (ev) {
+        var text;
+        if (ev && ev.preventDefault) {
+          ev.preventDefault();
+        }
+        text = msgInput.value ? msgInput.value.replace(/^\s+|\s+$/g, "") : "";
+        if (!text) {
+          return false;
+        }
+        ensureRoom(currentRoom);
+        store[currentRoom].push({
+          dir: "out",
+          text: text,
+          time: nowTime()
+        });
+        saveStore(store);
+        msgInput.value = "";
+        renderMessages();
+        return false;
+      };
+
+      // Détection compatibilité PWA / Service Worker
+      var hasSW = ("serviceWorker" in navigator);
+      if (!hasSW) {
+        compatBanner.style.display = "block";
+      } else {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./service-worker.js").catch(function () {
+            compatBanner.style.display = "block";
+          });
+        });
+      }
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = "inline-block";
+      });
+
+      installBtn.onclick = function () {
+        if (!deferredPrompt) {
+          return;
+        }
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () {
+          deferredPrompt = null;
+          installBtn.style.display = "none";
+        });
+      };
+
+      updatePreviews();
+      renderMessages();
+    })();
+  </script>
+</body>
+</html>
