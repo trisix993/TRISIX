@@ -17,6 +17,7 @@
       --text: #e9edef;
       --muted: #8696a0;
       --border: #222e35;
+      --danger: #ea4335;
     }
 
     * {
@@ -29,9 +30,7 @@
     html, body {
       height: 100%;
       background-color: #0b141a;
-      background-color: var(--bg);
       color: #e9edef;
-      color: var(--text);
     }
 
     .shell {
@@ -44,14 +43,13 @@
 
     header {
       background-color: #202c33;
-      background-color: var(--header);
       padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid #222e35;
-      border-bottom-color: var(--border);
       flex-shrink: 0;
+      gap: 8px;
     }
 
     .brand {
@@ -66,53 +64,52 @@
       height: 38px;
       border-radius: 50%;
       background-color: #00a884;
-      background-color: var(--accent);
       color: #062019;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       flex-shrink: 0;
     }
 
-    .title-wrap {
-      min-width: 0;
-    }
+    .title-wrap { min-width: 0; }
 
     .title {
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #8696a0;
-      color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .btn-install {
-      background-color: transparent;
-      color: #00a884;
-      color: var(--accent);
-      border: 1px solid #00a884;
-      border-color: var(--accent);
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: none;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-shrink: 0;
     }
 
-    .compat-banner {
+    .btn-ghost {
+      background: transparent;
+      color: #00a884;
+      border: 1px solid #00a884;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .banner {
       background-color: #182229;
       color: #d1d7db;
       font-size: 12px;
@@ -125,20 +122,17 @@
     .tabs {
       display: flex;
       background-color: #111b21;
-      background-color: var(--panel);
       border-bottom: 1px solid #222e35;
-      border-bottom-color: var(--border);
       flex-shrink: 0;
     }
 
     .tab {
       flex: 1;
-      padding: 12px 8px;
+      padding: 11px 8px;
       text-align: center;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: #8696a0;
-      color: var(--muted);
       border: none;
       background: transparent;
       border-bottom: 3px solid transparent;
@@ -147,9 +141,7 @@
 
     .tab.active {
       color: #00a884;
-      color: var(--accent);
       border-bottom-color: #00a884;
-      border-bottom-color: var(--accent);
     }
 
     .view {
@@ -159,8 +151,88 @@
       overflow: hidden;
     }
 
-    .view.active {
+    .view.active { display: flex; }
+
+    /* Écran de connexion par numéro */
+    .auth-box {
+      margin: auto;
+      width: 92%;
+      max-width: 380px;
+      background-color: #111b21;
+      border: 1px solid #222e35;
+      border-radius: 12px;
+      padding: 20px;
       display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-box h2 {
+      font-size: 18px;
+      color: #00a884;
+    }
+
+    .auth-box p {
+      font-size: 12.5px;
+      color: #8696a0;
+      line-height: 1.4;
+    }
+
+    .auth-box input {
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid #2a3942;
+      background-color: #202c33;
+      color: #e9edef;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .btn-primary {
+      padding: 11px;
+      border-radius: 8px;
+      border: none;
+      background-color: #00a884;
+      color: #062019;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Ajout contact */
+    .add-contact-bar {
+      display: flex;
+      gap: 6px;
+      padding: 9px 10px;
+      background-color: #111b21;
+      border-bottom: 1px solid #222e35;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .add-contact-bar input {
+      flex: 1;
+      min-width: 110px;
+      padding: 8px 11px;
+      border-radius: 18px;
+      border: 1px solid #2a3942;
+      background-color: #202c33;
+      color: #e9edef;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .btn-add {
+      padding: 0 12px;
+      height: 35px;
+      border-radius: 18px;
+      border: none;
+      background-color: #00a884;
+      color: #062019;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .chat-list {
@@ -172,58 +244,48 @@
     .chat-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 13px 14px;
+      gap: 11px;
+      padding: 12px 14px;
       border-bottom: 1px solid #222e35;
-      border-bottom-color: var(--border);
       cursor: pointer;
     }
 
-    .chat-item:hover,
-    .chat-item:active {
-      background-color: #111b21;
-      background-color: var(--panel);
-    }
+    .chat-item:hover, .chat-item:active { background-color: #111b21; }
 
-    .chat-meta {
-      flex: 1;
-      min-width: 0;
-    }
+    .chat-meta { flex: 1; min-width: 0; }
 
     .chat-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .chat-name {
       font-weight: 600;
-      font-size: 15px;
-    }
-
-    .chat-time {
-      font-size: 11px;
-      color: #8696a0;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .chat-last {
-      font-size: 13px;
-      color: #8696a0;
-      color: var(--muted);
+      font-size: 14.5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    .chat-time { font-size: 11px; color: #8696a0; flex-shrink: 0; }
+
+    .chat-last {
+      font-size: 12.5px;
+      color: #8696a0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Messages */
     .messages {
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -231,10 +293,10 @@
     }
 
     .msg {
-      max-width: 82%;
-      padding: 8px 11px;
+      max-width: 84%;
+      padding: 8px 10px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.8px;
       line-height: 1.35;
       word-wrap: break-word;
     }
@@ -242,68 +304,99 @@
     .msg.in {
       align-self: flex-start;
       background-color: #202c33;
-      background-color: var(--incoming);
       border-top-left-radius: 2px;
     }
 
     .msg.out {
       align-self: flex-end;
       background-color: #005c4b;
-      background-color: var(--outgoing);
       border-top-right-radius: 2px;
+    }
+
+    .msg img, .msg video {
+      max-width: 240px;
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .msg audio {
+      width: 220px;
+      max-width: 100%;
+      height: 36px;
+      display: block;
+      margin-bottom: 4px;
     }
 
     .meta {
       font-size: 10px;
       color: #b7c4cc;
       text-align: right;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .composer {
       display: flex;
-      gap: 8px;
-      padding: 9px 10px;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 9px;
       background-color: #202c33;
-      background-color: var(--header);
       border-top: 1px solid #222e35;
-      border-top-color: var(--border);
       flex-shrink: 0;
     }
 
-    .composer input {
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #2a3942;
+      background-color: #111b21;
+      color: #e9edef;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-btn.recording {
+      background-color: #ea4335;
+      border-color: #ea4335;
+      color: #fff;
+    }
+
+    .composer input[type="text"] {
       flex: 1;
       min-width: 0;
-      padding: 10px 13px;
+      padding: 9px 12px;
       border-radius: 20px;
       border: 1px solid #2a3942;
       background-color: #111b21;
-      background-color: var(--panel);
       color: #e9edef;
-      color: var(--text);
-      font-size: 14px;
+      font-size: 13.8px;
       outline: none;
     }
 
-    .composer button {
-      min-width: 68px;
+    .composer button[type="submit"] {
       padding: 0 12px;
-      height: 40px;
-      border-radius: 20px;
+      height: 36px;
+      border-radius: 18px;
       border: none;
       background-color: #00a884;
-      background-color: var(--accent);
       color: #062019;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       flex-shrink: 0;
     }
 
+    .hidden { display: none !important; }
+
     @media (max-width: 560px) {
-      header { padding: 9px 12px; }
-      .avatar { width: 34px; height: 34px; font-size: 13px; }
-      .msg { max-width: 88%; font-size: 13.5px; }
+      .avatar { width: 34px; height: 34px; font-size: 12px; }
+      .msg { max-width: 89%; }
     }
   </style>
 </head>
@@ -314,76 +407,146 @@
         <div class="avatar" id="headerAvatar">TX</div>
         <div class="title-wrap">
           <div class="title" id="headerTitle">TRISIX</div>
-          <div class="sub" id="headerSub">Messagerie privée</div>
+          <div class="sub" id="headerSub">Non connecté</div>
         </div>
       </div>
-      <button type="button" class="btn-install" id="installBtn">Installer</button>
+      <div class="header-actions">
+        <button type="button" class="btn-ghost hidden" id="installBtn">Installer</button>
+        <button type="button" class="btn-ghost hidden" id="logoutBtn">Quitter</button>
+      </div>
     </header>
 
-    <div class="compat-banner" id="compatBanner">
-      Mode web léger actif : l'installation PWA n'est pas prise en charge sur cet appareil, mais le chat reste accessible.
-    </div>
+    <div class="banner" id="statusBanner"></div>
 
-    <div class="tabs">
-      <button type="button" class="tab active" id="tabChats" data-view="chatsView">Discussions</button>
-      <button type="button" class="tab" id="tabRoom" data-view="roomView">Salon</button>
-    </div>
-
-    <section id="chatsView" class="view active">
-      <div class="chat-list" id="chatList">
-        <div class="chat-item" data-room="Studio TRISIX" data-code="ST">
-          <div class="avatar">ST</div>
-          <div class="chat-meta">
-            <div class="chat-top">
-              <span class="chat-name">Studio TRISIX</span>
-              <span class="chat-time" id="time-Studio TRISIX">Actif</span>
-            </div>
-            <div class="chat-last" id="last-Studio TRISIX">Ouvrir la discussion</div>
-          </div>
-        </div>
-        <div class="chat-item" data-room="Équipe & Créas" data-code="EC">
-          <div class="avatar">EC</div>
-          <div class="chat-meta">
-            <div class="chat-top">
-              <span class="chat-name">Équipe &amp; Créas</span>
-              <span class="chat-time" id="time-Équipe & Créas">Actif</span>
-            </div>
-            <div class="chat-last" id="last-Équipe & Créas">Maquettes, visuels et retours</div>
-          </div>
-        </div>
-      </div>
+    <!-- Vue Connexion -->
+    <section id="authView" class="view active">
+      <form class="auth-box" id="authForm">
+        <h2>Connexion TRISIX</h2>
+        <p>Entre ton numéro de téléphone (avec indicatif, ex. +221771234567) et ton pseudo pour recevoir et envoyer des messages en direct.</p>
+        <input id="myPhoneInput" type="tel" placeholder="+221771234567" required>
+        <input id="myNameInput" type="text" placeholder="Ton pseudo (ex. TRISIX)" required>
+        <button type="submit" class="btn-primary">Entrer sur TRISIX</button>
+      </form>
     </section>
 
+    <!-- Onglets (affichés après connexion) -->
+    <div class="tabs hidden" id="mainTabs">
+      <button type="button" class="tab active" id="tabChats">Discussions</button>
+      <button type="button" class="tab" id="tabRoom">Salon</button>
+    </div>
+
+    <!-- Vue Discussions -->
+    <section id="chatsView" class="view">
+      <form class="add-contact-bar" id="addContactForm">
+        <input id="contactPhoneInput" type="tel" placeholder="Numéro (+221...)" required>
+        <input id="contactNameInput" type="text" placeholder="Nom (optionnel)">
+        <button type="submit" class="btn-add">+ Contact</button>
+      </form>
+      <div class="chat-list" id="chatList"></div>
+    </section>
+
+    <!-- Vue Salon -->
     <section id="roomView" class="view">
       <div class="messages" id="messages"></div>
-      <form class="composer" id="composer" action="#" method="post">
+      <form class="composer" id="composer">
+        <input type="file" id="mediaInput" accept="image/*,video/*,audio/*" class="hidden">
+        <button type="button" class="icon-btn" id="mediaBtn" title="Envoyer un média">📎</button>
+        <button type="button" class="icon-btn" id="micBtn" title="Message vocal">🎤</button>
         <input id="msgInput" type="text" placeholder="Écrire un message..." autocomplete="off">
         <button type="submit">Envoyer</button>
       </form>
     </section>
   </div>
 
+  <!-- Firebase SDK (compat v10 pour simplicité dans un seul fichier HTML) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
   <script>
     (function () {
-      var STORAGE_KEY = "trisix_chat_v1";
-      var currentRoom = "Studio TRISIX";
-      var currentCode = "ST";
-      var deferredPrompt = null;
+      // === COLLE TES CLÉS FIREBASE ICI ===
+      var firebaseConfig = {
+        apiKey: "REMPLACE_MOI",
+        authDomain: "REMPLACE_MOI.firebaseapp.com",
+        databaseURL: "https://REMPLACE_MOI-default-rtdb.firebaseio.com",
+        projectId: "REMPLACE_MOI",
+        storageBucket: "REMPLACE_MOI.appspot.com",
+        messagingSenderId: "REMPLACE_MOI",
+        appId: "REMPLACE_MOI"
+      };
 
-      var tabChats = document.getElementById("tabChats");
-      var tabRoom = document.getElementById("tabRoom");
+      var db = null;
+      var storage = null;
+      var cloudReady = false;
+
+      var USER_KEY = "trisix_user_v2";
+      var CONTACTS_KEY = "trisix_contacts_v2";
+      var LOCAL_MSGS_KEY = "trisix_msgs_v2";
+
+      var me = null;
+      var contacts = [];
+      var activeContact = null;
+      var activeRoomRef = null;
+      var deferredPrompt = null;
+      var mediaRecorder = null;
+      var audioChunks = [];
+      var isRecording = false;
+
+      // Éléments DOM
+      var authView = document.getElementById("authView");
+      var mainTabs = document.getElementById("mainTabs");
       var chatsView = document.getElementById("chatsView");
       var roomView = document.getElementById("roomView");
+      var tabChats = document.getElementById("tabChats");
+      var tabRoom = document.getElementById("tabRoom");
+      var authForm = document.getElementById("authForm");
+      var myPhoneInput = document.getElementById("myPhoneInput");
+      var myNameInput = document.getElementById("myNameInput");
+      var addContactForm = document.getElementById("addContactForm");
+      var contactPhoneInput = document.getElementById("contactPhoneInput");
+      var contactNameInput = document.getElementById("contactNameInput");
+      var chatListEl = document.getElementById("chatList");
       var messagesEl = document.getElementById("messages");
       var composer = document.getElementById("composer");
       var msgInput = document.getElementById("msgInput");
+      var mediaBtn = document.getElementById("mediaBtn");
+      var mediaInput = document.getElementById("mediaInput");
+      var micBtn = document.getElementById("micBtn");
+      var headerAvatar = document.getElementById("headerAvatar");
       var headerTitle = document.getElementById("headerTitle");
       var headerSub = document.getElementById("headerSub");
-      var headerAvatar = document.getElementById("headerAvatar");
+      var statusBanner = document.getElementById("statusBanner");
       var installBtn = document.getElementById("installBtn");
-      var compatBanner = document.getElementById("compatBanner");
+      var logoutBtn = document.getElementById("logoutBtn");
 
-      var memoryStore = {};
+      function showBanner(msg) {
+        statusBanner.textContent = msg;
+        statusBanner.style.display = "block";
+      }
+
+      function normalizePhone(raw) {
+        return String(raw || "").replace(/[^0-9+]/g, "");
+      }
+
+      function phoneId(phone) {
+        return normalizePhone(phone).replace(/\+/g, "");
+      }
+
+      function roomIdFor(phoneA, phoneB) {
+        var ids = [phoneId(phoneA), phoneId(phoneB)].sort();
+        return ids[0] + "__" + ids[1];
+      }
+
+      function getInitials(text) {
+        var clean = String(text || "").replace(/^\s+|\s+$/g, "");
+        if (!clean) return "TX";
+        var parts = clean.split(/\s+/);
+        if (parts.length >= 2) {
+          return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+        }
+        return clean.slice(0, 2).toUpperCase();
+      }
 
       function nowTime() {
         var d = new Date();
@@ -393,7 +556,7 @@
       }
 
       function escapeHtml(str) {
-        return String(str)
+        return String(str || "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
@@ -401,163 +564,332 @@
           .replace(/'/g, "&#39;");
       }
 
-      function loadStore() {
+      function loadJson(key, fallback) {
         try {
-          if (window.localStorage) {
-            var raw = window.localStorage.getItem(STORAGE_KEY);
-            if (raw) {
-              return JSON.parse(raw);
-            }
-          }
-        } catch (e) {
-          // Repli mémoire si localStorage bloqué
-        }
-        return memoryStore;
+          var raw = window.localStorage.getItem(key);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return fallback;
       }
 
-      function saveStore(data) {
-        memoryStore = data;
+      function saveJson(key, value) {
         try {
-          if (window.localStorage) {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-          }
-        } catch (e) {
-          // Ignorer si quota ou accès refusé
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
+
+      // Initialisation Firebase
+      try {
+        if (window.firebase && firebaseConfig.apiKey && firebaseConfig.apiKey !== "REMPLACE_MOI") {
+          firebase.initializeApp(firebaseConfig);
+          db = firebase.database();
+          storage = firebase.storage();
+          cloudReady = true;
+        } else {
+          showBanner("Mode local actif : colle tes clés Firebase dans index.html pour activer la synchro en direct.");
+        }
+      } catch (e) {
+        showBanner("Mode web léger actif : connexion Firebase indisponible sur cet appareil.");
+      }
+
+      function switchView(name) {
+        authView.className = (name === "authView") ? "view active" : "view";
+        chatsView.className = (name === "chatsView") ? "view active" : "view";
+        roomView.className = (name === "roomView") ? "view active" : "view";
+        tabChats.className = (name === "chatsView") ? "tab active" : "tab";
+        tabRoom.className = (name === "roomView") ? "tab active" : "tab";
+      }
+
+      function enterApp() {
+        mainTabs.className = "tabs";
+        logoutBtn.className = "btn-ghost";
+        headerAvatar.textContent = getInitials(me.name);
+        headerTitle.textContent = me.name;
+        headerSub.textContent = me.phone + (cloudReady ? " • En ligne" : " • Local");
+        contacts = loadJson(CONTACTS_KEY + "_" + phoneId(me.phone), []);
+        renderContacts();
+        switchView("chatsView");
+      }
+
+      function renderContacts() {
+        var i, c, item;
+        chatListEl.innerHTML = "";
+        if (!contacts.length) {
+          chatListEl.innerHTML = "<div style='padding:18px;color:#8696a0;font-size:13px;text-align:center;'>Ajoute un contact par son numéro ci-dessus pour démarrer une discussion.</div>";
+          return;
+        }
+        for (i = 0; i < contacts.length; i++) {
+          c = contacts[i];
+          item = document.createElement("div");
+          item.className = "chat-item";
+          item.innerHTML =
+            "<div class='avatar'>" + escapeHtml(getInitials(c.name || c.phone)) + "</div>" +
+            "<div class='chat-meta'>" +
+              "<div class='chat-top'>" +
+                "<span class='chat-name'>" + escapeHtml(c.name || c.phone) + "</span>" +
+                "<span class='chat-time'>Ouvrir</span>" +
+              "</div>" +
+              "<div class='chat-last'>" + escapeHtml(c.phone) + "</div>" +
+            "</div>";
+
+          (function (contactObj) {
+            item.onclick = function () { openRoom(contactObj); };
+          })(c);
+
+          chatListEl.appendChild(item);
         }
       }
 
-      var store = loadStore();
+      function renderMessageBubble(m) {
+        var isOut = (m.sender === me.phone);
+        var div = document.createElement("div");
+        div.className = "msg " + (isOut ? "out" : "in");
+        var body = "";
 
-      function ensureRoom(room) {
-        if (!store[room] || !store[room].length) {
-          store[room] = [
-            { dir: "in", text: "Bienvenue dans " + room + " sur TRISIX.", time: nowTime() }
-          ];
-        }
-      }
-
-      function updatePreviews() {
-        var rooms = ["Studio TRISIX", "Équipe & Créas"];
-        var i, r, lastMsg, lastEl, timeEl;
-        for (i = 0; i < rooms.length; i++) {
-          r = rooms[i];
-          ensureRoom(r);
-          lastMsg = store[r][store[r].length - 1];
-          lastEl = document.getElementById("last-" + r);
-          timeEl = document.getElementById("time-" + r);
-          if (lastEl && lastMsg) {
-            lastEl.textContent = lastMsg.text;
-          }
-          if (timeEl && lastMsg) {
-            timeEl.textContent = lastMsg.time;
-          }
-        }
-      }
-
-      function setView(viewName) {
-        var isChats = viewName === "chatsView";
-        chatsView.className = isChats ? "view active" : "view";
-        roomView.className = !isChats ? "view active" : "view";
-        tabChats.className = isChats ? "tab active" : "tab";
-        tabRoom.className = !isChats ? "tab active" : "tab";
-      }
-
-      function renderMessages() {
-        var i, m, div, checks;
-        ensureRoom(currentRoom);
-        headerTitle.textContent = currentRoom;
-        headerAvatar.textContent = currentCode;
-        headerSub.textContent = "TRISIX • Local V1";
-        messagesEl.innerHTML = "";
-
-        for (i = 0; i < store[currentRoom].length; i++) {
-          m = store[currentRoom][i];
-          div = document.createElement("div");
-          div.className = "msg " + (m.dir === "out" ? "out" : "in");
-          checks = m.dir === "out" ? " ✓✓" : "";
-          div.innerHTML = "<div>" + escapeHtml(m.text) + "</div><div class=\"meta\">" + escapeHtml(m.time) + checks + "</div>";
-          messagesEl.appendChild(div);
+        if (m.type === "image" && m.mediaUrl) {
+          body += "<img src='" + escapeHtml(m.mediaUrl) + "' alt='Image'>";
+        } else if (m.type === "video" && m.mediaUrl) {
+          body += "<video src='" + escapeHtml(m.mediaUrl) + "' controls></video>";
+        } else if (m.type === "audio" && m.mediaUrl) {
+          body += "<audio src='" + escapeHtml(m.mediaUrl) + "' controls></audio>";
         }
 
+        if (m.text) {
+          body += "<div>" + escapeHtml(m.text) + "</div>";
+        }
+        body += "<div class='meta'>" + escapeHtml(m.time || nowTime()) + (isOut ? " ✓✓" : "") + "</div>";
+        div.innerHTML = body;
+        messagesEl.appendChild(div);
         messagesEl.scrollTop = messagesEl.scrollHeight;
-        updatePreviews();
       }
 
-      tabChats.onclick = function () {
-        setView("chatsView");
-        updatePreviews();
-      };
+      function openRoom(contactObj) {
+        activeContact = contactObj;
+        var rId = roomIdFor(me.phone, contactObj.phone);
+        headerAvatar.textContent = getInitials(contactObj.name || contactObj.phone);
+        headerTitle.textContent = contactObj.name || contactObj.phone;
+        headerSub.textContent = contactObj.phone;
+        messagesEl.innerHTML = "";
+        switchView("roomView");
 
-      tabRoom.onclick = function () {
-        setView("roomView");
-        renderMessages();
-      };
+        if (activeRoomRef) {
+          activeRoomRef.off();
+          activeRoomRef = null;
+        }
 
-      var items = document.querySelectorAll ? document.querySelectorAll(".chat-item") : [];
-      var j;
-      for (j = 0; j < items.length; j++) {
-        (function (item) {
-          item.onclick = function () {
-            currentRoom = item.getAttribute("data-room") || "Studio TRISIX";
-            currentCode = item.getAttribute("data-code") || "TX";
-            setView("roomView");
-            renderMessages();
-          };
-        })(items[j]);
+        if (cloudReady) {
+          activeRoomRef = db.ref("rooms/" + rId + "/messages");
+          activeRoomRef.on("child_added", function (snap) {
+            var val = snap.val();
+            if (val) renderMessageBubble(val);
+          });
+        } else {
+          var allLocal = loadJson(LOCAL_MSGS_KEY, {});
+          var list = allLocal[rId] || [];
+          for (var i = 0; i < list.length; i++) {
+            renderMessageBubble(list[i]);
+          }
+        }
       }
 
-      composer.onsubmit = function (ev) {
-        var text;
-        if (ev && ev.preventDefault) {
-          ev.preventDefault();
+      function sendMessagePayload(payload) {
+        if (!activeContact) return;
+        var rId = roomIdFor(me.phone, activeContact.phone);
+        payload.sender = me.phone;
+        payload.senderName = me.name;
+        payload.time = nowTime();
+        payload.ts = Date.now();
+
+        if (cloudReady) {
+          db.ref("rooms/" + rId + "/messages").push(payload);
+        } else {
+          var allLocal = loadJson(LOCAL_MSGS_KEY, {});
+          if (!allLocal[rId]) allLocal[rId] = [];
+          allLocal[rId].push(payload);
+          saveJson(LOCAL_MSGS_KEY, allLocal);
+          renderMessageBubble(payload);
         }
-        text = msgInput.value ? msgInput.value.replace(/^\s+|\s+$/g, "") : "";
-        if (!text) {
-          return false;
+      }
+
+      // Connexion
+      authForm.onsubmit = function (ev) {
+        ev.preventDefault();
+        var phone = normalizePhone(myPhoneInput.value);
+        var name = String(myNameInput.value || "").replace(/^\s+|\s+$/g, "");
+        if (!phone || !name) return false;
+        me = { phone: phone, name: name };
+        saveJson(USER_KEY, me);
+        if (cloudReady) {
+          db.ref("users/" + phoneId(phone)).set({ phone: phone, name: name, lastSeen: Date.now() });
         }
-        ensureRoom(currentRoom);
-        store[currentRoom].push({
-          dir: "out",
-          text: text,
-          time: nowTime()
-        });
-        saveStore(store);
-        msgInput.value = "";
-        renderMessages();
+        enterApp();
         return false;
       };
 
-      // Détection compatibilité PWA / Service Worker
-      var hasSW = ("serviceWorker" in navigator);
-      if (!hasSW) {
-        compatBanner.style.display = "block";
-      } else {
-        window.addEventListener("load", function () {
-          navigator.serviceWorker.register("./service-worker.js").catch(function () {
-            compatBanner.style.display = "block";
+      logoutBtn.onclick = function () {
+        if (activeRoomRef) activeRoomRef.off();
+        me = null;
+        activeContact = null;
+        try { window.localStorage.removeItem(USER_KEY); } catch (e) {}
+        mainTabs.className = "tabs hidden";
+        logoutBtn.className = "btn-ghost hidden";
+        headerAvatar.textContent = "TX";
+        headerTitle.textContent = "TRISIX";
+        headerSub.textContent = "Non connecté";
+        switchView("authView");
+      };
+
+      // Ajout contact par numéro
+      addContactForm.onsubmit = function (ev) {
+        ev.preventDefault();
+        var phone = normalizePhone(contactPhoneInput.value);
+        var name = String(contactNameInput.value || "").replace(/^\s+|\s+$/g, "") || phone;
+        if (!phone) return false;
+
+        var exists = false;
+        for (var i = 0; i < contacts.length; i++) {
+          if (phoneId(contacts[i].phone) === phoneId(phone)) {
+            exists = contacts[i];
+            break;
+          }
+        }
+        if (!exists) {
+          exists = { phone: phone, name: name };
+          contacts.push(exists);
+          saveJson(CONTACTS_KEY + "_" + phoneId(me.phone), contacts);
+        }
+        contactPhoneInput.value = "";
+        contactNameInput.value = "";
+        renderContacts();
+        openRoom(exists);
+        return false;
+      };
+
+      // Envoi texte
+      composer.onsubmit = function (ev) {
+        ev.preventDefault();
+        var text = String(msgInput.value || "").replace(/^\s+|\s+$/g, "");
+        if (!text || !activeContact) return false;
+        sendMessagePayload({ type: "text", text: text });
+        msgInput.value = "";
+        return false;
+      };
+
+      // Envoi média (image / vidéo / audio)
+      mediaBtn.onclick = function () {
+        if (!activeContact) return;
+        mediaInput.click();
+      };
+
+      mediaInput.onchange = function () {
+        var file = mediaInput.files && mediaInput.files[0];
+        if (!file || !activeContact) return;
+        var kind = file.type.indexOf("image/") === 0 ? "image" :
+                   file.type.indexOf("video/") === 0 ? "video" : "audio";
+
+        if (!cloudReady) {
+          showBanner("Médias cloud désactivés : configure Firebase Storage pour envoyer des fichiers.");
+          mediaInput.value = "";
+          return;
+        }
+
+        var rId = roomIdFor(me.phone, activeContact.phone);
+        var path = "rooms/" + rId + "/" + Date.now() + "_" + file.name;
+        var ref = storage.ref(path);
+        ref.put(file).then(function (snap) {
+          return snap.ref.getDownloadURL();
+        }).then(function (url) {
+          sendMessagePayload({ type: kind, mediaUrl: url, text: "" });
+        }).catch(function () {
+          showBanner("Erreur lors de l'envoi du média.");
+        });
+        mediaInput.value = "";
+      };
+
+      // Enregistrement message vocal
+      micBtn.onclick = function () {
+        if (!activeContact) return;
+        if (!navigator.mediaDevices || !window.MediaRecorder) {
+          showBanner("Message vocal non pris en charge sur ce navigateur.");
+          return;
+        }
+        if (!cloudReady) {
+          showBanner("Messages vocaux cloud désactivés : configure Firebase Storage.");
+          return;
+        }
+
+        if (!isRecording) {
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+            audioChunks = [];
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = function (e) {
+              if (e.data && e.data.size > 0) audioChunks.push(e.data);
+            };
+            mediaRecorder.onstop = function () {
+              var blob = new Blob(audioChunks, { type: "audio/webm" });
+              var rId = roomIdFor(me.phone, activeContact.phone);
+              var ref = storage.ref("rooms/" + rId + "/vocal_" + Date.now() + ".webm");
+              ref.put(blob).then(function (snap) {
+                return snap.ref.getDownloadURL();
+              }).then(function (url) {
+                sendMessagePayload({ type: "audio", mediaUrl: url, text: "🎤 Message vocal" });
+              }).catch(function () {
+                showBanner("Erreur lors de l'envoi du vocal.");
+              });
+              stream.getTracks().forEach(function (t) { t.stop(); });
+            };
+            mediaRecorder.start();
+            isRecording = true;
+            micBtn.className = "icon-btn recording";
+            micBtn.textContent = "⏹";
+          }).catch(function () {
+            showBanner("Autorise le microphone pour enregistrer un message vocal.");
           });
+        } else {
+          mediaRecorder.stop();
+          isRecording = false;
+          micBtn.className = "icon-btn";
+          micBtn.textContent = "🎤";
+        }
+      };
+
+      tabChats.onclick = function () {
+        renderContacts();
+        switchView("chatsView");
+      };
+
+      tabRoom.onclick = function () {
+        if (activeContact) switchView("roomView");
+      };
+
+      // PWA Service Worker & Install
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./service-worker.js").catch(function () {});
         });
       }
 
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();
         deferredPrompt = e;
-        installBtn.style.display = "inline-block";
+        installBtn.className = "btn-ghost";
       });
 
       installBtn.onclick = function () {
-        if (!deferredPrompt) {
-          return;
-        }
+        if (!deferredPrompt) return;
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then(function () {
           deferredPrompt = null;
-          installBtn.style.display = "none";
+          installBtn.className = "btn-ghost hidden";
         });
       };
 
-      updatePreviews();
-      renderMessages();
+      // Restauration session
+      var savedMe = loadJson(USER_KEY, null);
+      if (savedMe && savedMe.phone) {
+        me = savedMe;
+        enterApp();
+      }
     })();
   </script>
 </body>
